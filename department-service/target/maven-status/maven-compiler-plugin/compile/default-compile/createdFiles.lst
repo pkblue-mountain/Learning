@@ -1,0 +1,5 @@
+com\example\department_service\Department.class
+com\example\department_service\DepartmentController.class
+com\example\department_service\GlobalExceptionHandler.class
+com\example\department_service\DepartmentRepository.class
+com\example\department_service\DepartmentServiceApplication.class

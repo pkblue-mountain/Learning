@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:8081
+# @baseUrl = http://localhost:9001
+
+###
+GET {{baseUrl}}/departments
+
+
+###
+GET {{baseUrl}}/departments/1
+
+
+###
+POST {{baseUrl}}/departments/create
+Content-Type: application/json
+
+{
+    "name": "Science"
+}

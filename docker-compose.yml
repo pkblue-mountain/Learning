@@ -1,0 +1,47 @@
+services:
+  employee-service:
+    build: ./employee-service
+    ports:
+      - "9000:8080"
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/testdb
+      SPRING_DATASOURCE_USERNAME: spring
+      SPRING_DATASOURCE_PASSWORD: spring
+    # restart: always
+
+  department-service:
+    build: ./department-service
+    ports:
+      - "9001:8081"
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/testdb
+      SPRING_DATASOURCE_USERNAME: spring
+      SPRING_DATASOURCE_PASSWORD: spring
+    # restart: always
+
+  mysql-db:
+    image: mysql:8.0
+    ports:
+      - "3400:3306"
+    environment:
+      MYSQL_DATABASE: testdb
+      MYSQL_USER: spring
+      MYSQL_PASSWORD: spring
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - mysql-data:/var/lib/mysql
+    # restart: always
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql-data:

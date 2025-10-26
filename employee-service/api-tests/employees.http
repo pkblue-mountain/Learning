@@ -1,0 +1,28 @@
+@baseUrl = http://localhost:8080
+# @baseUrl = http://localhost:9000
+
+
+###
+POST {{baseUrl}}/employees/create
+Content-Type: application/json
+
+{
+    "name": "tobi",
+    "email": "tobi@gmail.com",
+    "departmentId": 3
+}
+
+###
+GET {{baseUrl}}/employees
+
+
+###
+GET {{baseUrl}}/employees/1
+
+
+###
+GET {{baseUrl}}/employees/4/department
+
+
+###
+DELETE  {{baseUrl}}/employees/1
