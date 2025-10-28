@@ -1,6 +1,9 @@
 package com.example.employee_service;
 
 import java.util.List;
+
+import org.springframework.cloud.client.ServiceInstance;
+import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestClient;
@@ -9,10 +12,12 @@ import org.springframework.web.client.RestClient;
 @RequestMapping("/employees")
 public class EmployeeController {
     private EmployeeRepository employeeRepository;
+    private DiscoveryClient discoveryClient;
     private RestClient restClient = RestClient.create();
 
-    public EmployeeController(EmployeeRepository employeeRepository) {
+    public EmployeeController(EmployeeRepository employeeRepository, DiscoveryClient discoveryClient) {
         this.employeeRepository = employeeRepository;
+        this.discoveryClient = discoveryClient;
     }
 
     @GetMapping("/health")
@@ -39,10 +44,13 @@ public class EmployeeController {
 
     @GetMapping("/{id}/department")
     public DepartmentDTO getEmployeeDepartment(@PathVariable Integer id) {
+        ServiceInstance serviceInstance = discoveryClient.getInstances("department-service").get(0);
+        String BASE_URL = serviceInstance.getUri() + "/departments";
+        // String BASE_URL = "http://localhost:8081/departments";
         Employee employee = employeeRepository.findById(id).get();
         
         return restClient.get()
-                .uri("http://localhost:8081/departments/{deptId}", employee.getDepartmentId())
+                .uri(BASE_URL + "/{deptId}", employee.getDepartmentId())
                 .retrieve()
                 .body(DepartmentDTO.class);
     }

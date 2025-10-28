@@ -9,6 +9,7 @@
     <version>1</version>
     <packaging>pom</packaging>
     <modules>
+        <module>eureka-server</module>
         <module>employee-service</module>
         <module>department-service</module>
     </modules>

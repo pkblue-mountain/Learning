@@ -7,9 +7,9 @@ POST {{baseUrl}}/employees/create
 Content-Type: application/json
 
 {
-    "name": "tobi",
-    "email": "tobi@gmail.com",
-    "departmentId": 3
+    "name": "simon",
+    "email": "simon@gmail.com",
+    "departmentId": 1
 }
 
 ###
@@ -21,8 +21,8 @@ GET {{baseUrl}}/employees/1
 
 
 ###
-GET {{baseUrl}}/employees/4/department
+GET {{baseUrl}}/employees/1/department
 
 
 ###
-DELETE  {{baseUrl}}/employees/1
+DELETE  {{baseUrl}}/employees/3

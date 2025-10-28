@@ -1,6 +1,2 @@
-com\example\employee_service\DepartmentDTO.class
 com\example\employee_service\Employee.class
-com\example\employee_service\EmployeeServiceApplication.class
-com\example\employee_service\EmployeeRepository.class
-com\example\employee_service\EmployeeController.class
-com\example\employee_service\GlobalExceptionHandler.class
+com\example\employee_service\DepartmentDTO.class
