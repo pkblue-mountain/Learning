@@ -10,5 +10,9 @@ spring:
     hibernate:
       ddl-auto: update
 
+eureka:
+  instance:
+    prefer-ip-address: true
+
 server:
-  port: 8081
+  port: 8082

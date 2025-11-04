@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:8080
-# @baseUrl = http://localhost:9000
+# @baseUrl = http://localhost:9001
 
 
 ###
@@ -7,9 +7,9 @@ POST {{baseUrl}}/employees/create
 Content-Type: application/json
 
 {
-    "name": "simon",
-    "email": "simon@gmail.com",
-    "departmentId": 1
+    "name": "harry",
+    "email": "harry@gmail.com",
+    "departmentId": 3
 }
 
 ###
@@ -21,7 +21,7 @@ GET {{baseUrl}}/employees/1
 
 
 ###
-GET {{baseUrl}}/employees/1/department
+GET {{baseUrl}}/employees/2/department
 
 
 ###

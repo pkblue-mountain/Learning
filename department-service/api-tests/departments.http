@@ -1,5 +1,5 @@
-@baseUrl = http://localhost:8081
-# @baseUrl = http://localhost:9001
+@baseUrl = http://localhost:8080
+# @baseUrl = http://localhost:9002
 
 ###
 GET {{baseUrl}}/departments
