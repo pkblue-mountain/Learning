@@ -13,14 +13,14 @@ public class ApiGatewayApplication {
 		SpringApplication.run(ApiGatewayApplication.class, args);
 	}
 
-	@Bean
-	public RouteLocator gatewayRouter(RouteLocatorBuilder builder) {
-		return builder.routes()
-				.route("employee-service", r -> r.path("/employees/**")
-						.uri("lb://EMPLOYEE-SERVICE"))
-				.route("department-service", r -> r.path("/departments/**")
-						.uri("lb://DEPARTMENT-SERVICE"))
-				.build();
-	}
+	// @Bean
+	// public RouteLocator gatewayRouter(RouteLocatorBuilder builder) {
+	// 	return builder.routes()
+	// 			.route("employee-service", r -> r.path("/employees/**")
+	// 					.uri("lb://EMPLOYEE-SERVICE"))
+	// 			.route("department-service", r -> r.path("/departments/**")
+	// 					.uri("lb://DEPARTMENT-SERVICE"))
+	// 			.build();
+	// }
 
 }
