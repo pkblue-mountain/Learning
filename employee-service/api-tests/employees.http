@@ -9,7 +9,7 @@ Content-Type: application/json
 {
     "name": "harry",
     "email": "harry@gmail.com",
-    "departmentId": 3
+    "departmentId": 1
 }
 
 ###
@@ -21,7 +21,7 @@ GET {{baseUrl}}/employees/1
 
 
 ###
-GET {{baseUrl}}/employees/2/department
+GET {{baseUrl}}/employees/1/department
 
 
 ###

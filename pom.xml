@@ -12,6 +12,7 @@
         <module>eureka-server</module>
         <module>employee-service</module>
         <module>department-service</module>
+        <module>api-gateway</module>
     </modules>
 
 </project>

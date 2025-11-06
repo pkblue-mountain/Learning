@@ -7,16 +7,16 @@ spring:
       discovery:
         enabled: true
 
-      routes:
-        - id: employee-service
-          uri: lb://EMPLOYEE-SERVICE
-          predicates:
-            - Path=/employees/**
+      # routes:
+      #   - id: employee-service
+      #     uri: lb://EMPLOYEE-SERVICE
+      #     predicates:
+      #       - Path=/employees/**
             
-        - id: department-service
-          uri: lb://DEPARTMENT-SERVICE
-          predicates:
-            - Path=/departments/**
+      #   - id: department-service
+      #     uri: lb://DEPARTMENT-SERVICE
+      #     predicates:
+      #       - Path=/departments/**
           # filters:
           #   - StripPrefix=1
 

@@ -14,5 +14,5 @@ POST {{baseUrl}}/departments/create
 Content-Type: application/json
 
 {
-    "name": "Maths"
+    "name": "Science"
 }

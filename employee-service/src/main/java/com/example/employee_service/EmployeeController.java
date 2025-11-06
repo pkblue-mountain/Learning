@@ -7,17 +7,26 @@ import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.reactive.function.client.WebClient;
 
 @RestController
 @RequestMapping("/employees")
 public class EmployeeController {
     private EmployeeRepository employeeRepository;
-    private DiscoveryClient discoveryClient;
-    private RestClient restClient = RestClient.create();
+    private WebClient webClient;
 
-    public EmployeeController(EmployeeRepository employeeRepository, DiscoveryClient discoveryClient) {
+    // private DiscoveryClient discoveryClient;
+    // private RestClient restClient;
+
+    // public EmployeeController(EmployeeRepository employeeRepository, DiscoveryClient discoveryClient, RestClient.Builder restClientBuilder) {
+    //     this.employeeRepository = employeeRepository;
+    //     this.discoveryClient = discoveryClient;
+    //     this.restClient = restClientBuilder.build();
+    // }
+
+    public EmployeeController(EmployeeRepository employeeRepository, WebClient.Builder webClientBuilder) {
         this.employeeRepository = employeeRepository;
-        this.discoveryClient = discoveryClient;
+        this.webClient = webClientBuilder.build();
     }
 
     @GetMapping("/health")
@@ -44,15 +53,23 @@ public class EmployeeController {
 
     @GetMapping("/{id}/department")
     public DepartmentDTO getEmployeeDepartment(@PathVariable Integer id) {
-        ServiceInstance serviceInstance = discoveryClient.getInstances("department-service").get(0);
-        String BASE_URL = serviceInstance.getUri() + "/departments";
-        // String BASE_URL = "http://localhost:8081/departments";
         Employee employee = employeeRepository.findById(id).get();
-        
-        return restClient.get()
-                .uri(BASE_URL + "/{deptId}", employee.getDepartmentId())
+
+        // ServiceInstance serviceInstance = discoveryClient.getInstances("department-service").get(0);
+        // String BASE_URL = serviceInstance.getUri().toString();
+
+        // return restClient.get()
+        //         .uri(BASE_URL + "/departments/{deptId}", employee.getDepartmentId())
+        //         .retrieve()
+        //         .body(DepartmentDTO.class);
+
+
+        return webClient.get()
+                .uri("http://DEPARTMENT-SERVICE/departments/{deptId}",
+                        employee.getDepartmentId())
                 .retrieve()
-                .body(DepartmentDTO.class);
+                .bodyToMono(DepartmentDTO.class)
+                .block();
     }
 
     @DeleteMapping("/{id}")
